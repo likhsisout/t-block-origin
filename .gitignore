@@ -1,0 +1,16 @@
+*.bak
+*.pem
+__pycache__/
+node_modules/
+/dist/build/
+/tmp/
+.DS_Store
+.agents/
+skills-lock.json
+*.zip
+!share/*.zip
+
+# Security & local files
+.env
+*.env
+dist/

@@ -1,0 +1,135 @@
+/*
+
+    T-Block Origin — filtering mode slider
+
+    A precision-engineered stepped slider with discrete levels, glowing stops,
+    and a smooth, tactile jewel knob.
+
+    Geometry contract with js/popup.js: the horizontal distance between two
+    neighbouring knob positions must equal (track-width - knob-size) / 3,
+    because the drag handler derives the level from the pointer offset over
+    that range.
+
+*/
+
+:root {
+    --fm-knob-size: 28px;
+    --fm-step: 76px;                             /* generous spacing between positions */
+    --fm-track-height: 36px;
+    --fm-track-width: calc(3 * var(--fm-step) + var(--fm-knob-size));
+}
+
+.filteringModeSlider {
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: var(--md-shape-full);
+    box-sizing: border-box;
+    display: flex;
+    height: var(--fm-track-height);
+    justify-content: space-between;
+    margin: 0 auto;
+    padding: 0 calc(var(--fm-knob-size) / 2);
+    position: relative;
+    width: var(--fm-track-width);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* Connecting rail */
+.filteringModeSlider::before {
+    background-color: rgba(255, 255, 255, 0.12);
+    content: '';
+    height: 3px;
+    border-radius: 2px;
+    left: calc(var(--fm-knob-size) / 2);
+    position: absolute;
+    right: calc(var(--fm-knob-size) / 2);
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Step stops */
+.filteringModeSlider > span[data-level] {
+    background-color: rgba(255, 255, 255, 0.25);
+    border-radius: var(--md-shape-full);
+    cursor: pointer;
+    display: block;
+    flex: 0 0 auto;
+    height: 6px;
+    margin: 0;
+    position: relative;
+    width: 6px;
+    z-index: 1;
+    transition: all var(--md-dur-short) var(--md-ease);
+}
+
+.filteringModeSlider > span[data-level]:hover {
+    background-color: #ffffff;
+    transform: scale(1.3);
+}
+
+.filteringModeSlider.moving > span[data-level] {
+    pointer-events: none;
+}
+
+/* Knob */
+.filteringModeButton {
+    background-color: transparent;
+    height: var(--fm-knob-size);
+    left: 0;
+    position: absolute;
+    top: calc((var(--fm-track-height) - var(--fm-knob-size)) / 2);
+    width: var(--fm-knob-size);
+    z-index: 2;
+    cursor: grab;
+}
+
+.filteringModeSlider.moving .filteringModeButton {
+    cursor: grabbing;
+}
+
+.filteringModeButton > div {
+    background: linear-gradient(135deg, var(--md-primary), color-mix(in srgb, var(--md-primary) 70%, #000));
+    border-radius: var(--md-shape-full);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45), inset 0 1px 1.5px rgba(255, 255, 255, 0.5), 0 0 12px color-mix(in srgb, var(--md-primary) 35%, transparent);
+    box-sizing: border-box;
+    height: 100%;
+    transition: background var(--md-dur-medium) var(--md-ease), transform var(--md-dur-short) var(--md-ease);
+    width: 100%;
+}
+
+.filteringModeSlider.moving .filteringModeButton > div,
+.filteringModeButton > div:hover {
+    filter: brightness(1.12);
+    transform: scale(1.04);
+}
+
+.filteringModeSlider[data-level="0"] .filteringModeButton > div {
+    background: linear-gradient(135deg, #64748b, #334155);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+}
+
+.filteringModeSlider[data-level="0"] > span[data-level],
+.filteringModeSlider[data-level="0"]::before {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Discrete step positions; must match --fm-step */
+.filteringModeSlider[data-level="0"] .filteringModeButton { left: calc(0 * var(--fm-step)); }
+.filteringModeSlider[data-level="1"] .filteringModeButton { left: calc(1 * var(--fm-step)); }
+.filteringModeSlider[data-level="2"] .filteringModeButton { left: calc(2 * var(--fm-step)); }
+.filteringModeSlider[data-level="3"] .filteringModeButton { left: calc(3 * var(--fm-step)); }
+
+.filteringModeSlider:not(.moving) .filteringModeButton {
+    transition: left 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Right-to-left */
+[dir="rtl"] .filteringModeSlider[data-level="0"] .filteringModeButton { left: auto; right: calc(0 * var(--fm-step)); }
+[dir="rtl"] .filteringModeSlider[data-level="1"] .filteringModeButton { left: auto; right: calc(1 * var(--fm-step)); }
+[dir="rtl"] .filteringModeSlider[data-level="2"] .filteringModeButton { left: auto; right: calc(2 * var(--fm-step)); }
+[dir="rtl"] .filteringModeSlider[data-level="3"] .filteringModeButton { left: auto; right: calc(3 * var(--fm-step)); }
+
+[dir="rtl"] .filteringModeSlider:not(.moving) .filteringModeButton {
+    transition: right 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
