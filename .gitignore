@@ -13,4 +13,3 @@ skills-lock.json
 # Security & local files
 .env
 *.env
-dist/
