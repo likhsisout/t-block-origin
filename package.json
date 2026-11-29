@@ -11,14 +11,14 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/likhsout/T-Block-Origin.git"
+    "url": "git+https://github.com/likhsisout/t-block-origin.git"
   },
-  "author": "likhsout (based on uBlock Origin by Raymond Hill)",
+  "author": "likhsisout (based on uBlock Origin by Raymond Hill)",
   "license": "GPLv3",
   "bugs": {
-    "url": "https://github.com/likhsout/T-Block-Origin/issues"
+    "url": "https://github.com/likhsisout/t-block-origin/issues"
   },
-  "homepage": "https://github.com/likhsout/T-Block-Origin#readme",
+  "homepage": "https://github.com/likhsisout/t-block-origin#readme",
   "engines": {
     "node": ">=22",
     "npm": ">=11"

@@ -9,10 +9,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/likhsout/T-Block-Origin/blob/master/LICENSE.txt"><img src="https://img.shields.io/badge/License-GPL%20v3-blue.svg?style=flat-square" alt="License: GPL v3"></a>
+  <a href="https://github.com/likhsisout/t-block-origin/blob/main/LICENSE.txt"><img src="https://img.shields.io/badge/License-GPL%20v3-blue.svg?style=flat-square" alt="License: GPL v3"></a>
   <a href="https://developer.chrome.com/docs/extensions/develop/migrate"><img src="https://img.shields.io/badge/Manifest-V3-success.svg?style=flat-square" alt="Manifest V3 Ready"></a>
-  <a href="https://github.com/likhsout/T-Block-Origin/releases/latest"><img src="https://img.shields.io/github/v/release/likhsout/T-Block-Origin?color=blue&style=flat-square" alt="GitHub Release"></a>
-  <a href="https://github.com/likhsout/T-Block-Origin/releases/latest"><img src="https://img.shields.io/badge/Download-Release%20ZIP-orange.svg?style=flat-square" alt="Download Release ZIP"></a>
+  <a href="https://github.com/likhsisout/t-block-origin/releases/latest"><img src="https://img.shields.io/github/v/release/likhsisout/t-block-origin?color=blue&style=flat-square" alt="GitHub Release"></a>
+  <a href="https://github.com/likhsisout/t-block-origin/releases/latest"><img src="https://img.shields.io/badge/Download-Release%20ZIP-orange.svg?style=flat-square" alt="Download Release ZIP"></a>
 </p>
 
 <p align="center">
@@ -31,7 +31,7 @@
 
 ## Overview
 
-**T-Block Origin** is a next-generation browser content blocker developed by [likhsout](https://github.com/likhsout) for Google Chrome, Brave, Microsoft Edge, Vivaldi, Arc, and all modern Chromium browsers.
+**T-Block Origin** is a next-generation browser content blocker developed by [likhsisout](https://github.com/likhsisout) for Google Chrome, Brave, Microsoft Edge, Vivaldi, Arc, and all modern Chromium browsers.
 
 Designed from the ground up for **Manifest V3**, T-Block Origin runs natively inside Chromium's C++ `declarativeNetRequest` (DNR) subsystem. This means zero JavaScript execution latency on network calls, virtually non-existent CPU and RAM footprint, and unbreakable privacy protection that prevents web pages from profiling your blocking habits.
 
@@ -78,17 +78,19 @@ Every site can be tuned individually to match your balance between privacy and c
 
 ## <a id="quick-install"></a>🚀 Quick Install
 
-You don't need to build from source to use T-Block Origin. Download the pre-built bundle directly from **[GitHub Releases](https://github.com/likhsout/T-Block-Origin/releases/latest)** or from the [`share/`](share/) folder:
+### Option A: From Pre-Built Release ZIP
+1. **Download:** Get the latest release **[`TBlockOrigin-v1.0.0.zip`](https://github.com/likhsisout/t-block-origin/releases/latest)** (or local [`share/TBlockOrigin-v1.0.0.zip`](share/TBlockOrigin-v1.0.0.zip)).
+2. **Extract:** Unzip `TBlockOrigin-v1.0.0.zip` to a folder.
+3. **Open Extensions:** In Chrome, Brave, Edge, or Opera, navigate to `chrome://extensions` (or `edge://extensions`).
+4. **Enable Developer Mode:** Turn on the **Developer mode** toggle (top right).
+5. **Load Unpacked:** Click **Load unpacked** (top left) and select the unzipped folder (which contains `manifest.json`).
 
-1. **Download:** Get the latest release: **[`TBlockOrigin-v1.0.0.zip`](https://github.com/likhsout/T-Block-Origin/releases/latest)** (or local [`share/TBlockOrigin-v1.0.0.zip`](share/TBlockOrigin-v1.0.0.zip)).
-2. **Extract:** Unzip the downloaded archive into a folder on your computer.
-3. **Open Extensions Page:** In your browser, navigate to:
-   - **Google Chrome / Brave:** `chrome://extensions`
-   - **Microsoft Edge:** `edge://extensions`
-   - **Opera:** `opera://extensions`
-4. **Enable Developer Mode:** Toggle on **Developer mode** (switch in the top-right corner).
-5. **Load Extension:** Click **Load unpacked** (top-left) and select the extracted folder containing `manifest.json`.
-6. **Done!** Pin the T-Block Origin icon to your toolbar for one-click access.
+### Option B: Directly from this Local Repository
+If you have cloned or opened this repository locally:
+1. Open `chrome://extensions` and enable **Developer mode**.
+2. Click **Load unpacked**.
+3. Select the folder: `dist/build/TBlockOrigin.chromium/`
+   > **Note:** Do *not* select the repository root folder or `dist/` directly. Chrome requires selecting the directory that contains `manifest.json` at its top level, which is `dist/build/TBlockOrigin.chromium/`.
 
 ---
 
@@ -125,8 +127,8 @@ T-Block Origin includes full Material Design 3 theming support, customizable dir
 ### Build Instructions
 ```bash
 # 1. Clone the repository
-git clone https://github.com/likhsout/T-Block-Origin.git
-cd T-Block-Origin
+git clone https://github.com/likhsisout/t-block-origin.git
+cd t-block-origin
 
 # 2. Install dependencies
 npm ci
@@ -174,7 +176,7 @@ T-Block-Origin/
 
 **T-Block Origin** is licensed under the [GNU General Public License v3.0 (GPLv3)](LICENSE.txt).
 
-T-Block Origin is developed and maintained by **[likhsout](https://github.com/likhsout)**. It is built upon the declarative filtering engine and core concepts of **uBlock Origin Lite** and **uBlock Origin**, created by **Raymond Hill (gorhill)** and open-source contributors.
+T-Block Origin is developed and maintained by **[likhsisout](https://github.com/likhsisout)**. It is built upon the declarative filtering engine and core concepts of **uBlock Origin Lite** and **uBlock Origin**, created by **Raymond Hill (gorhill)** and open-source contributors.
 
 We express our sincere admiration and gratitude to Raymond Hill and the open-source ad-blocking community for their decades of tireless work in defense of internet privacy and user agency. All original copyright notices and license terms are preserved in accordance with GPLv3.
 
